@@ -11,7 +11,9 @@
 }
 .contact-flex {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 40px;
+  flex-wrap: wrap;
 }
 .contact-flex h4 {
   font-weight: 500;
@@ -57,7 +59,32 @@ a.contact-social {
     font-size: 22px;
   }
 }
+
+/* 2-column layout inner wrapper */
+.contact-layout-wrapper {
+  display: flex;
+  justify-content: space-between;
+  gap: 50px;
+  margin-top: 40px;
+}
+
+.contact-left-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-right-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
 @media only screen and (max-width: 1300px) {
+  .contact-layout-wrapper {
+    gap: 30px;
+  }
   .contact-section h3 {
     font-size: 40px;
   }
@@ -71,7 +98,15 @@ a.contact-social {
     margin-top: 0px;
   }
 }
+
 @media only screen and (max-width: 900px) {
+  .contact-layout-wrapper {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .contact-right-column {
+    margin-top: 20px;
+  }
   .contact-flex {
     flex-direction: column;
     gap: 40px;

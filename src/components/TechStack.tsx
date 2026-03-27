@@ -1,5 +1,6 @@
 import * as THREE from "three";
-import { useRef, useMemo, useState, useEffect } from "react";
+import { useRef, useMemo, useState, useEffect, lazy, Suspense } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment } from "@react-three/drei";
 import { EffectComposer, N8AO } from "@react-three/postprocessing";
@@ -10,6 +11,10 @@ import {
   CylinderCollider,
   RapierRigidBody,
 } from "@react-three/rapier";
+import { MdArrowOutward } from "react-icons/md";
+import "./styles/SkillsDrawer.css";
+
+const SkillsDrawer = lazy(() => import("./SkillsDrawer"));
 
 const textureLoader = new THREE.TextureLoader();
 const imageUrls = [
@@ -126,30 +131,28 @@ function Pointer({ vec = new THREE.Vector3(), isActive }: PointerProps) {
 
 const TechStack = () => {
   const [isActive, setIsActive] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY || document.documentElement.scrollTop;
-      const threshold = document
-        .getElementById("work")!
-        .getBoundingClientRect().top;
-      setIsActive(scrollY > threshold);
-    };
-    document.querySelectorAll(".header a").forEach((elem) => {
-      const element = elem as HTMLAnchorElement;
-      element.addEventListener("click", () => {
-        const interval = setInterval(() => {
-          handleScroll();
-        }, 10);
-        setTimeout(() => {
-          clearInterval(interval);
-        }, 1000);
-      });
-    });
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    // Refresh ScrollTrigger when component mounts to ensure Work section calculations are correct
+    ScrollTrigger.refresh();
+    
+    // Wait a tick so GSAP's work ScrollTrigger is registered before we read it
+    const init = setTimeout(() => {
+      const handleScroll = () => {
+        const workTrigger = ScrollTrigger.getById("work");
+        if (workTrigger) {
+          // progress reaches 1.0 only when horizontal scroll is fully complete
+          setIsActive(workTrigger.progress >= 1);
+        }
+      };
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+      return () => window.removeEventListener("scroll", handleScroll);
+    }, 300);
+
+    return () => clearTimeout(init);
   }, []);
   const materials = useMemo(() => {
     return textures.map(
@@ -167,10 +170,25 @@ const TechStack = () => {
   }, []);
 
   return (
-    <div className="techstack">
-      <h2> My Techstack</h2>
+    <div className="techstack" ref={sectionRef}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "16px" }}>
+        <h2 style={{ margin: 0 }}> My Techstack</h2>
+        <button
+          className="skills-cta-btn"
+          onClick={() => setDrawerOpen(true)}
+          data-cursor="disable"
+        >
+          Get to know my skills <MdArrowOutward />
+        </button>
+      </div>
+      {drawerOpen && (
+        <Suspense fallback={null}>
+          <SkillsDrawer onClose={() => setDrawerOpen(false)} />
+        </Suspense>
+      )}
 
       <Canvas
+        style={{ visibility: isActive ? "visible" : "hidden", pointerEvents: isActive ? "auto" : "none" }}
         shadows
         gl={{ alpha: true, stencil: false, depth: false, antialias: false }}
         camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}

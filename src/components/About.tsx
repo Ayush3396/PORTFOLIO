@@ -6,9 +6,10 @@ const About = () => {
       <div className="about-me">
         <h3 className="title">About Me</h3>
         <p className="para">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic quis
-          dolores numquam iusto Ratione earum ducimus autem id iure pariatur
-          dolorum quae maiores.
+          I am a Computer Science student at Lovely Professional University with
+          strong expertise in full stack development and backend systems. I build
+          scalable web applications using the MERN stack and have solved 100+
+          DSA problems across platforms like LeetCode, GFG, and HackerRank.
         </p>
       </div>
     </div>

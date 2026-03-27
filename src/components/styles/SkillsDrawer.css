@@ -1,0 +1,194 @@
+/* ===== Overlay ===== */
+.sd-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ===== Drawer ===== */
+.sd-drawer {
+  width: min(520px, 95vw);
+  height: 100%;
+  background: rgba(12, 5, 26, 0.97);
+  border-left: 1px solid rgba(170, 66, 255, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateX(100%); /* starts off-screen, GSAP animates in */
+}
+
+/* ===== Header ===== */
+.sd-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 36px 36px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  flex-shrink: 0;
+}
+
+.sd-title {
+  font-size: 28px;
+  font-weight: 500;
+  margin: 0 0 6px;
+  color: #fff;
+}
+
+.sd-title span {
+  color: var(--accentColor, #aa42ff);
+}
+
+.sd-subtitle {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+  margin: 0;
+}
+
+.sd-close {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 20px;
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  flex-shrink: 0;
+}
+
+.sd-close:hover {
+  background: rgba(170, 66, 255, 0.15);
+  border-color: rgba(170, 66, 255, 0.5);
+}
+
+/* ===== Body ===== */
+.sd-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px 36px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(170, 66, 255, 0.3) transparent;
+}
+
+.sd-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sd-body::-webkit-scrollbar-thumb {
+  background: rgba(170, 66, 255, 0.4);
+  border-radius: 4px;
+}
+
+/* ===== Category ===== */
+.sd-category {
+  opacity: 0; /* animated in by GSAP */
+}
+
+.sd-cat-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sd-skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ===== Skill Row ===== */
+.sd-skill-row {
+  opacity: 0; /* animated in by GSAP */
+}
+
+.sd-skill-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.sd-skill-name {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.sd-skill-pct {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Bar ===== */
+.sd-bar-track {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.sd-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  width: 0%; /* GSAP animates from 0 to data-level */
+  box-shadow: 0 0 8px rgba(170, 66, 255, 0.4);
+}
+
+/* ===== CTA Button (inside TechStack) ===== */
+.skills-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: transparent;
+  border: 1px solid rgba(170, 66, 255, 0.5);
+  border-radius: 6px;
+  color: #fff;
+  font-size: 15px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.25s, box-shadow 0.25s, border-color 0.25s;
+  margin-top: 24px;
+}
+
+.skills-cta-btn:hover {
+  background: rgba(170, 66, 255, 0.12);
+  border-color: rgba(170, 66, 255, 0.8);
+  box-shadow: 0 0 20px rgba(170, 66, 255, 0.3);
+}
+
+.skills-cta-btn svg {
+  transition: transform 0.25s;
+}
+
+.skills-cta-btn:hover svg {
+  transform: translate(2px, -2px);
+}
+
+@media only screen and (max-width: 600px) {
+  .sd-header {
+    padding: 24px 20px 18px;
+  }
+  .sd-body {
+    padding: 20px 20px 30px;
+  }
+  .sd-title {
+    font-size: 22px;
+  }
+}
